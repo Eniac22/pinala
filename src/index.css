@@ -6,6 +6,8 @@
   body {
     @apply bg-white text-gray-900;
     font-feature-settings: "rlig" 1, "calt" 1;
+    /* Use a readable sans for body by default; headings and logo use Festive */
+    font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 }
 
@@ -16,6 +18,48 @@
   .animate-accordion-up {
     animation: accordion-up 0.2s ease-out;
   }
+
+  /* Clicker Script font class for brand text */
+  .clicker-script-regular {
+    font-family: "Clicker Script", cursive;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .clicker-script-bold {
+    font-family: "Clicker Script", cursive;
+    font-weight: 700;
+    font-style: normal;
+  }
+  .festive-regular {
+    font-family: "Festive", cursive;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .allison-regular {
+    font-family: "Allison", cursive;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .square-peg-regular {
+    font-family: "Square Peg", cursive;
+    font-weight: 400;
+    font-style: normal;
+  }
+  /* Emulated bolder style for Square Peg (use if actual heavier weight isn't available) */
+  .square-peg-bold {
+    font-family: "Square Peg", cursive;
+    font-weight: 700; /* best-effort — real heavier face may not exist */
+    font-style: normal;
+    /* small stroke + shadow to visually increase weight */
+    -webkit-text-stroke: 0.9px currentColor;
+    text-shadow: 0 0.6px currentColor, 0 0.9px currentColor;
+  }
+  .festive-bold {
+    font-family: "Festive", cursive;
+    font-weight: 700;
+    font-style: normal;
+  }
+  /* Headings inherit the readable body font by default; use .festive-* classes for brand words only */
 }
 
 @keyframes accordion-down {

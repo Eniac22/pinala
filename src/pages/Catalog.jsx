@@ -64,7 +64,7 @@ export default function CatalogPage() {
           <div>
             <h3 className="font-bold uppercase tracking-widest text-sm mb-6">Categories</h3>
             <div className="space-y-3">
-              {['all', 'boys', 'girls', 'infants', 'accessories'].map((cat) => (
+              {['all', 'boys', /* 'girls', */ /* 'infants', */ 'accessories'].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setCategory(cat)}

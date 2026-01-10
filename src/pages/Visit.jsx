@@ -18,10 +18,10 @@ export default function VisitUsPage() {
            loading="lazy"
            className="grayscale opacity-80 hover:opacity-100 transition-opacity duration-500"
          ></iframe>
-         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-white p-6 shadow-xl max-w-md w-[90%] hidden md:block">
-            <h3 className="text-xl font-bold uppercase tracking-wide mb-2">PINALA Flagship Store</h3>
-            <p className="text-gray-500">Kozhikode, Kerala, India</p>
-         </div>
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-white p-6 shadow-xl max-w-md w-[90%] hidden md:block">
+         <h3 className="text-xl font-bold tracking-wide mb-2"><span className="square-peg-regular">Pinala</span> Flagship Store</h3>
+        <p className="text-gray-500">Kozhikode, Kerala, India</p>
+      </div>
       </div>
 
       <div className="container mx-auto px-4 md:px-8 py-20">
@@ -44,7 +44,7 @@ export default function VisitUsPage() {
                   <span className="font-bold uppercase tracking-wide text-sm">Address</span>
                 </div>
                 <p className="text-gray-500 pl-8">
-                  PINALA Premium Fashions<br/>
+                  <span><span className="square-peg-regular">Pinala</span> <span className="square-peg-regular">Premium Fashion</span></span><br/>
                   High Street, Calicut<br/>
                   Kozhikode, Kerala 673001
                 </p>

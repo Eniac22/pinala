@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
+import banner from '@/assets/banner.png';
 import { ArrowRight, MapPin, Bell, Star } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,12 +26,12 @@ export default function HomePage() {
       <section className="relative h-[85vh] w-full overflow-hidden bg-gray-100">
         <div className="absolute inset-0">
           <ImageWithFallback 
-            src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?q=80&w=1935&auto=format&fit=crop" 
-            alt="Pinala Kids Fashion"
+            src={banner}
+            alt="Pinala Banner"
             className="w-full h-full object-cover object-center"
             fallback="https://images.unsplash.com/photo-1602826278167-5e18337b355b?q=80&w=1935&auto=format&fit=crop"
-            zoom
-            zoomIntensity={0.05}
+            // zoom
+            // zoomI
           />
           <div className="absolute inset-0 bg-black/20" />
         </div>
@@ -43,39 +44,47 @@ export default function HomePage() {
             className="max-w-2xl text-white space-y-6"
           >
             <span className="inline-block px-4 py-1 bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs uppercase tracking-[0.3em] rounded-full">
-              New Season 2025
+              New Season 2025 — International Collection
             </span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-[0.02em]" style={{ 
-              fontFamily: "'Cormorant Garamond', serif", 
-              fontWeight: 600, 
-              letterSpacing: '0.02em',
-              textShadow: '0 2px 20px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.3)'
-            }}>
-              Redefining <br/>
-              <span style={{ fontStyle: 'italic', fontWeight: 400 }}>Little</span> Luxury
+            <h1 className="text-5xl md:text-7xl lg:text-6xl leading-[1.05] tracking-[0.02em]" style={{ fontWeight: '100' }}>
+              <span className="square-peg-regular">Redefining&nbsp;</span>
+              <span className="square-peg-regular italic inline-block text-5xl md:text-4xl lg:text-5xl">Little</span>
+              <span className="square-peg-regular"> Luxury</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/90 font-light max-w-lg leading-relaxed">
-              Discover international premium wear for your little ones. 
-              Coming soon to your screens, available now in Kozhikode.
+            <p className="hidden md:block text-lg md:text-xl text-white/90 font-extralight leading-relaxed">
+              Discover <span className="square-peg-regular">Pinala</span>, an esteemed international label curating timeless and globally-sourced apparel for discerning families.
+              Explore our collections online worldwide or experience personalized service at our exquisite boutique in Kozhikode, Kerala, India.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <div className="flex flex-row gap-4 pt-4">
               <Button 
-                className="bg-white text-black hover:bg-gray-100 px-8 py-6 text-sm tracking-widest uppercase rounded-none font-bold"
+                className="w-1/2 md:w-auto bg-white text-black hover:bg-gray-100 px-4 md:px-8 py-6 text-sm tracking-widest uppercase rounded-none font-bold"
                 asChild
               >
                 <Link to={createPageUrl('catalog')}>View Collection</Link>
               </Button>
               <Button 
                 variant="outline" 
-                className="border-white bg-white/10 text-black hover:bg-white hover:text-black px-8 py-6 text-sm tracking-widest uppercase rounded-none backdrop-blur-sm font-bold"
+                className="w-1/2 md:w-auto border border-white bg-white/10 text-black hover:bg-white hover:text-black px-4 md:px-8 py-6 text-sm tracking-widest uppercase rounded-none backdrop-blur-sm font-bold"
                 asChild
               >
                 <Link to={createPageUrl('visit-us')}>Visit Store</Link>
               </Button>
             </div>
+            <p className="hidden md:block text-xs text-white/80 uppercase tracking-widest mt-4">Flagship boutique: Kozhikode, Kerala, India — International shipping available soon</p>
           </motion.div>
         </div>
       </section>
+
+      {/* Mobile-only intro block (shown after banner) */}
+      <div className="md:hidden bg-white py-6">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="border-t border-gray-200 my-4" />
+          <p className="text-gray-900 text-base leading-relaxed font-extralight">
+            Discover <span className="square-peg-regular">Pinala</span>, an esteemed international label curating timeless and globally-sourced apparel for discerning families. Explore our collections online worldwide or experience personalized service at our exquisite boutique in Kozhikode, Kerala, India.
+          </p>
+          <div className="border-b border-gray-200 my-4" />
+        </div>
+      </div>
 
       {/* Collections Grid */}
       <section className="py-24 bg-white">
@@ -83,7 +92,7 @@ export default function HomePage() {
           <div className="flex justify-between items-end mb-12">
             <div>
               <h2 className="text-3xl font-bold uppercase tracking-wide mb-2">Latest Drops</h2>
-              <p className="text-gray-500 italic font-serif">Exquisitely crafted for special moments</p>
+              <p className="text-gray-500 italic">Exquisitely crafted for special moments</p>
             </div>
             <Link to={createPageUrl('catalog')} className="hidden md:flex items-center gap-2 text-sm uppercase tracking-widest hover:text-gray-600 transition-colors group">
               View All <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -149,50 +158,53 @@ export default function HomePage() {
       {/* Marquee / Ticker */}
       <div className="bg-amber-50 py-6 overflow-hidden border-y border-amber-100">
         <div className="flex whitespace-nowrap animate-marquee">
-          {[...Array(10)].map((_, i) => (
-            <span key={i} className="mx-8 text-sm font-medium uppercase tracking-[0.2em] text-amber-900 flex items-center gap-4">
-              <Star className="w-4 h-4 fill-amber-900" /> Premium Fashions
-            </span>
+            {[...Array(10)].map((_, i) => (
+            <span key={i} className="mx-8 text-sm font-medium tracking-[0.2em] text-amber-900 flex items-center gap-4">
+                <Star className="w-4 h-4 fill-amber-900" /> <span className="square-peg-regular">Pinala Premium Fashion</span>
+              </span>
           ))}
         </div>
       </div>
 
-      {/* Categories Banner */}
-      <section className="grid grid-cols-1 md:grid-cols-2 h-[600px]">
-        <div className="relative group overflow-hidden">
-          <ImageWithFallback 
-            src="https://images.unsplash.com/photo-1594633313593-bab3825d0caf?q=80&w=1974&auto=format&fit=crop" 
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            alt="Girls Collection"
-            fallback="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=1974&auto=format&fit=crop"
-            zoom
-            zoomIntensity={0.12}
-          />
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
-            <h3 className="text-5xl italic mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>For Her</h3>
-            <Button variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900 uppercase tracking-widest rounded-none font-bold">
-              Shop Girls
-            </Button>
-          </div>
+  {/* Categories Banner */}
+  <section className="h-[600px]">
+    <div className="grid grid-cols-1 md:grid-cols-2 h-full">
+      {/* Left panel: Boys */}
+      <div className="relative group overflow-hidden">
+        <ImageWithFallback 
+          src="https://images.unsplash.com/photo-1503919545885-7f494119963c?q=80&w=1974&auto=format&fit=crop" 
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          alt="Boys Collection"
+          zoom
+          zoomIntensity={0.12}
+        />
+        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
+          <h3 className="text-5xl italic mb-4">For Him</h3>
+          <Button variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900 uppercase tracking-widest rounded-none font-bold">
+            Shop Boys
+          </Button>
         </div>
-        <div className="relative group overflow-hidden">
-          <ImageWithFallback 
-            src="https://images.unsplash.com/photo-1503919545885-7f494119963c?q=80&w=1974&auto=format&fit=crop" 
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            alt="Boys Collection"
-            zoom
-            zoomIntensity={0.12}
+      </div>
+
+      {/* Right placeholder column (visible on md+) */}
+      <div className="hidden md:flex items-center justify-center bg-gray-50 p-8">
+        <div className="max-w-sm text-center">
+          <ImageWithFallback
+            src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop"
+            alt="Accessories"
+            className="w-full h-40 object-cover mb-6 rounded-md"
+            fallback="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop"
           />
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
-            <h3 className="text-5xl italic mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>For Him</h3>
-            <Button variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900 uppercase tracking-widest rounded-none font-bold">
-              Shop Boys
-            </Button>
-          </div>
+          <h4 className="text-2xl font-bold mb-2">Accessories & Gifts</h4>
+          <p className="text-gray-600 mb-4">Complete the look with curated accessories for special occasions.</p>
+          <Button className="bg-gray-900 text-white hover:bg-gray-800 rounded-none uppercase tracking-widest" asChild>
+            <Link to={createPageUrl('catalog')}>Shop Accessories</Link>
+          </Button>
         </div>
-      </section>
+      </div>
+    </div>
+  </section>
 
       {/* Offline Store & Newsletter */}
       <section className="py-24 bg-gray-900 text-white relative overflow-hidden">
@@ -203,11 +215,11 @@ export default function HomePage() {
                 <MapPin className="w-3 h-3" /> Flagship Store
               </div>
               <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-                Experience Pinala <br/>
-                <span className="text-gray-500">in Kozhikode</span>
+              Experience <span className="square-peg-regular">Pinala</span> <br/>
+                <span className="text-gray-500">in Kozhikode, India</span>
               </h2>
               <p className="text-gray-400 text-lg max-w-md">
-                Visit our exclusive boutique to feel the premium fabrics and explore our complete collection in person.
+              Visit our exclusive boutique to feel the premium fabrics and explore our complete collection in person. Immerse your little ones in a world of exquisite fashion and personalized service right here in India.
               </p>
               <div className="bg-gray-800 p-6 max-w-md">
                 <p className="font-medium text-white mb-2">Opening Hours</p>

@@ -144,7 +144,7 @@ export default function HomePage() {
         <div className="flex whitespace-nowrap animate-marquee">
           {[...Array(10)].map((_, i) => (
             <span key={i} className="mx-8 text-sm font-medium uppercase tracking-[0.2em] text-amber-900 flex items-center gap-4">
-              <Star className="w-4 h-4 fill-amber-900" /> Premium Fashions
+              <Star className="w-4 h-4 fill-amber-900" /> Pinala Premium Fashion
             </span>
           ))}
         </div>
@@ -610,7 +610,7 @@ export default function VisitUsPage() {
                   <span className="font-bold uppercase tracking-wide text-sm">Address</span>
                 </div>
                 <p className="text-gray-500 pl-8">
-                  PINALA Premium Fashions<br/>
+                  Pinala Premium Fashion<br/>
                   High Street, Calicut<br/>
                   Kozhikode, Kerala 673001
                 </p>
@@ -851,7 +851,7 @@ export default function Layout({ children }) {
           {/* Logo */}
           <Link to={createPageUrl('Home')} className="flex flex-col items-center md:items-start">
             <h1 className="text-3xl md:text-4xl font-bold tracking-widest uppercase" style={{ fontFamily: "'Playfair Display', serif" }}>PINALA</h1>
-            <span className="text-[0.6rem] md:text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">Premium Fashions</span>
+            <span className="text-[0.6rem] md:text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">Pinala Premium Fashion</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -923,7 +923,7 @@ export default function Layout({ children }) {
             <div className="space-y-6">
               <div>
                 <h3 className="text-xl font-bold tracking-widest uppercase mb-2">PINALA</h3>
-                <p className="text-xs tracking-[0.2em] text-gray-500 uppercase">Premium Fashions</p>
+                <p className="text-xs tracking-[0.2em] text-gray-500 uppercase">Pinala Premium Fashion</p>
               </div>
               <p className="text-gray-500 text-sm leading-relaxed">
                 Curating international standard premium wear for the little ones. 
@@ -956,7 +956,7 @@ export default function Layout({ children }) {
               <div className="space-y-4 text-sm text-gray-500">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 shrink-0" />
-                  <p>PINALA Premium Fashions<br/>Kozhikode, Kerala<br/>India</p>
+                  <p>Pinala Premium Fashion<br/>Kozhikode, Kerala<br/>India</p>
                 </div>
                 <div className="flex gap-4 mt-6">
                   <a href="#" className="p-2 bg-white border rounded-full hover:bg-gray-900 hover:text-white transition-all">

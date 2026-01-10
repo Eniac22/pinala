@@ -1,6 +1,6 @@
-# PINALA - Premium Kids Fashion Website
+# Pinala - Premium Kids Fashion Website
 
-A modern, elegant React website for PINALA, a premium kids fashion brand. Built with React, Tailwind CSS, Framer Motion, and React Query.
+A modern, elegant React website for Pinala, a premium kids fashion brand. Built with React, Tailwind CSS, Framer Motion, and React Query.
 
 ## Features
 
@@ -85,5 +85,5 @@ The project includes a mock API client that returns sample product data. To conn
 
 ## License
 
-This project is created for PINALA Premium Fashions.
+This project is created for Pinala Premium Fashion.
 

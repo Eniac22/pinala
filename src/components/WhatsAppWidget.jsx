@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 export default function WhatsAppWidget({ 
   phoneNumber = "918129952555",
-  businessName = "PINALA"
+  businessName = "Pinala"
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
@@ -78,7 +78,7 @@ export default function WhatsAppWidget({
                 <Phone className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold">{businessName}</h3>
+                <h3 className="text-sm font-semibold"><span className="square-peg-regular">{businessName}</span></h3>
                 <p className="text-[10px] text-white/80">Typically replies instantly</p>
               </div>
             </div>

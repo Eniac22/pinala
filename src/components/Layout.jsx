@@ -11,14 +11,14 @@ export default function Layout({ children }) {
 
   const navLinks = [
     { name: 'New Arrivals', path: '/' },
-    { name: 'Girls', path: '/catalog?category=girls' },
+    //{ name: 'Girls', path: '/catalog?category=girls' },
     { name: 'Boys', path: '/catalog?category=boys' },
-    { name: 'Infants', path: '/catalog?category=infants' },
+    //{ name: 'Infants', path: '/catalog?category=infants' },
     { name: 'Visit Store', path: '/visit-us' },
   ];
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-gray-900 selection:text-white" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+  <div className="min-h-screen bg-white text-gray-900 selection:bg-gray-900 selection:text-white">
       {/* Announcement Bar */}
       <div className="bg-gray-900 text-white text-xs tracking-widest py-2 text-center uppercase font-medium">
         Online Store Opening Soon | Visit us in Kozhikode
@@ -37,8 +37,10 @@ export default function Layout({ children }) {
 
           {/* Logo */}
           <Link to={createPageUrl('Home')} className="flex flex-col items-center md:items-start">
-            <h1 className="text-3xl md:text-4xl font-bold tracking-widest uppercase" style={{ fontFamily: "'Playfair Display', serif" }}>PINALA</h1>
-            <span className="text-[0.6rem] md:text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">Premium Fashions</span>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-widest">
+              <span className="square-peg-regular">Pinala</span>
+            </h1>
+            <span className="hidden md:inline-block text-[0.6rem] md:text-xs tracking-[0.3em] text-gray-500 font-medium festive-regular">Premium Fashion</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -109,8 +111,8 @@ export default function Layout({ children }) {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             <div className="space-y-6">
               <div>
-                <h3 className="text-xl font-bold tracking-widest uppercase mb-2">PINALA</h3>
-                <p className="text-xs tracking-[0.2em] text-gray-500 uppercase">Premium Fashions</p>
+                <h3 className="text-xl font-bold tracking-widest mb-2"><span className="square-peg-regular">Pinala</span></h3>
+                <p className="text-xs tracking-[0.2em] text-gray-500 uppercase square-peg-regular">Pinala Premium Fashion</p>
               </div>
               <p className="text-gray-500 text-sm leading-relaxed">
                 Curating international standard premium wear for the little ones. 
@@ -123,7 +125,7 @@ export default function Layout({ children }) {
               <ul className="space-y-4 text-sm text-gray-500">
                 <li><Link to="#" className="hover:text-gray-900">New Arrivals</Link></li>
                 <li><Link to="#" className="hover:text-gray-900">Boys Collection</Link></li>
-                <li><Link to="#" className="hover:text-gray-900">Girls Collection</Link></li>
+                {/* <li><Link to="#" className="hover:text-gray-900">Girls Collection</Link></li> */}
                 <li><Link to="#" className="hover:text-gray-900">Accessories</Link></li>
               </ul>
             </div>
@@ -143,7 +145,7 @@ export default function Layout({ children }) {
               <div className="space-y-4 text-sm text-gray-500">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 shrink-0" />
-                  <p>PINALA Premium Fashions<br/>Kozhikode, Kerala<br/>India</p>
+                  <p><span className="square-peg-regular">Pinala Premium Fashion</span><br/>Kozhikode, Kerala<br/>India</p>
                 </div>
                 <div className="flex gap-4 mt-6">
                   <a href="#" className="p-2 bg-white border rounded-full hover:bg-gray-900 hover:text-white transition-all">
@@ -158,7 +160,7 @@ export default function Layout({ children }) {
           </div>
 
           <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400 uppercase tracking-wider">
-            <p>&copy; {new Date().getFullYear()} PINALA. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} <span className="square-peg-regular">Pinala</span>. All rights reserved.</p>
             <div className="flex gap-6">
               <a href="#">Privacy Policy</a>
               <a href="#">Terms of Service</a>
@@ -170,7 +172,7 @@ export default function Layout({ children }) {
       {/* WhatsApp Live Chat Widget */}
       <WhatsAppWidget 
         phoneNumber="918129952555"
-        businessName="PINALA"
+        businessName="Pinala"
       />
     </div>
   );
